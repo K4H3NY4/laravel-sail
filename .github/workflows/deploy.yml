@@ -24,7 +24,7 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./   # GitHub workspace
-          server-dir: /public_html/your-app-folder/   # Your cPanel app folder
+          server-dir: /  # Your cPanel app folder
           exclude: |
             **/.git*
             **/.github*
