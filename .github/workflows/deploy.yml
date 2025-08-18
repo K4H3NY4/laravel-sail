@@ -33,7 +33,7 @@ jobs:
         server: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        server-dir: /lms/   # 👈 adjust this to match your cPanel folder
+        server-dir: /laravel.rnd.co.ke/   # 👈 adjust this to match your cPanel folder
         exclude: |
           **/.git*
           **/.git*/**
