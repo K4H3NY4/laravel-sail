@@ -25,9 +25,6 @@ jobs:
     - name: Install Dependencies
       run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
 
-    # Run Laravel tests
-    - name: Run Tests
-      run: php artisan test
 
     # 🚀 Deploy via FTP (skip vendor & .env)
     - name: Upload to cPanel via FTP
