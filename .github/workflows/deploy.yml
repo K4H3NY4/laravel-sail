@@ -41,13 +41,13 @@ jobs:
       run: php artisan test
 
     # 🚀 Deploy only after tests succeed
-    - name: Deploy to cPanel via SSH
+    - name: Deploy to cPanel via FTP
       if: success()   # only run if tests pass
       uses: appleboy/ssh-action@v1.1.0
       with:
-        host: ${{ secrets.SSH_HOST }}
-        username: ${{ secrets.SSH_USER }}
-        password: ${{ secrets.SSH_PASSWORD }}   # or use ssh-private-key instead
+        host: ${{ secrets.FTP_SERVER }}
+        username: ${{ secrets.FTP_USERNAME }}
+        password: ${{ secrets.FTP_PASSWORD }}   # or use ssh-private-key instead
         port: 22
         script: |
           cd /home/yourcpaneluser/public_html/your-app-folder
