@@ -1,33 +1,26 @@
-name: Deploy Laravel to cPanel
+name: Deploy Laravel to cPanel (Simple)
 
 on:
   push:
-    branches: [ "main" ]   # Deploy only when pushing to main
+    branches: [ "main" ]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Install Composer dependencies
-        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
-
-      - name: Upload to cPanel via FTP (skip vendor & .env)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      - name: Connect via SSH and deploy
+        uses: appleboy/ssh-action@v1.1.0
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          port: 21
-          local-dir: ./   # GitHub workspace
-          server-dir: /  # Your cPanel app folder
-          exclude: |
-            **/.git*
-            **/.github*
-            **/node_modules/*
-            **/vendor/*
-            **/.env
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          password: ${{ secrets.SSH_PASSWORD }}   # or use ssh-private-key instead
+          port: 22
+          script: |
+            cd /
+            git pull origin main
+            composer install --no-dev --optimize-autoloader
+            php artisan migrate --force
+            php artisan config:clear
+            php artisan cache:clear
+            php artisan route:clear
